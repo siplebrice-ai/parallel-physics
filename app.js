@@ -156,8 +156,8 @@ function render(){
  paintPaper();
  const u=urlOf();
  for(let [k,v] of originPath.searchParams)if(/^utm_/.test(k))u.searchParams.set(k,v);
- if(location.hash==='#sheet')u.hash='sheet';
- history.replaceState(null,'',u);
+ if(location.hash==='#sheet'||location.hash==='#units')u.hash=location.hash;
+ if(u.href!==location.href)history.replaceState(null,'',u);
 }
 function showTab(toKey){if(key!==toKey){key=toKey;render()}}
 $('student').onclick=()=>showTab(false);$('key').onclick=()=>showTab(true);
