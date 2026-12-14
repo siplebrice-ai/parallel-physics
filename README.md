@@ -1,20 +1,24 @@
 # Parallel Physics
 
-[Open the free worksheet generator](https://siplebrice-ai.github.io/parallel-physics/)
+[Generate a free worksheet](https://siplebrice-ai.github.io/parallel-physics/) or [download the sample quiz](https://siplebrice-ai.github.io/parallel-physics/momentum-sample.pdf).
 
-Generate three two-part problems in your browser. Choose a mixed set or focus on [force and impulse graphs](https://siplebrice-ai.github.io/parallel-physics/impulse-worksheet/), [inelastic collisions](https://siplebrice-ai.github.io/parallel-physics/inelastic-collision-worksheet/) or [recoil](https://siplebrice-ai.github.io/parallel-physics/recoil-worksheet/).
+Each unit has a set of three two-part practice problems. Use the topic menu for focused momentum practice.
 
-## For teachers
+1. [Kinematics](https://siplebrice-ai.github.io/parallel-physics/kinematics-worksheet/)
+2. [Forces & dynamics](https://siplebrice-ai.github.io/parallel-physics/forces-and-dynamics-worksheet/)
+3. [Work, energy & power](https://siplebrice-ai.github.io/parallel-physics/work-energy-power-worksheet/)
+4. [Linear momentum](https://siplebrice-ai.github.io/parallel-physics/)
+5. [Torque & rotation](https://siplebrice-ai.github.io/parallel-physics/torque-rotational-dynamics-worksheet/)
+6. [Rotational energy & momentum](https://siplebrice-ai.github.io/parallel-physics/rotational-energy-momentum-worksheet/)
+7. [Oscillations](https://siplebrice-ai.github.io/parallel-physics/simple-harmonic-motion-worksheet/)
+8. [Fluids](https://siplebrice-ai.github.io/parallel-physics/fluids-worksheet/)
 
-1. Use **New questions** for a fresh set, or change the numbers on just one question.
-2. Choose written response, multiple choice or a format for each part.
-3. Preview the two-column layout. Toggle scoring margins and workspace before printing in landscape.
-4. Print **Worksheet** for students and **Answer key** separately. To distribute electronically, share the student PDF. Anyone with the generator link can view the key.
+## Classroom use
 
-[Download a one-page sample with two student forms](https://siplebrice-ai.github.io/parallel-physics/momentum-sample.pdf)
+Choose written response, multiple choice or a mix for the six parts. Generate new numbers for an entire set or change one problem. Preview the two-column landscape layout, with optional scoring margins and space for student work. Print the student worksheet and worked key separately.
 
-## About the project
+The same link restores the questions and response formats. Share the student printout or a PDF for assessments because the link also gives access to solutions.
 
-The generator runs in the browser using HTML, CSS and JavaScript. The question calculations are in `physics.js`. The worksheet controls and print layout are in `app.js` and `style.css`. The site uses the project path `/parallel-physics/`.
+## About the site
 
-Created with generative AI assistance. Check the worksheet and key before classroom use.
+The practice questions and calculations run locally in the browser. The site uses the project path `/parallel-physics/`. These independent practice materials were developed with AI assistance. Review each set before classroom use.

@@ -27,7 +27,53 @@ if(seeds.length!==3||!seeds.every(x=>Number.isInteger(x)&&x>=1&&x<=9999))seeds=[
 let key=false,rows=[],toast;
 $('margin').checked=params.get('margin')!=='0';$('space').checked=params.get('space')!=='0';
 function announce(msg){clearTimeout(toast);$('toast').textContent=msg;toast=setTimeout(()=>$('toast').textContent='',2600)}
+function scienceArt(q,hero=false){
+ const [x,y,z,t]=q.data;
+ const ink='#183e39',sea='#0b7969',mint='#76ceba',sun='#ffad64',warm='#a3491c';
+ const T=(a,b,s,c=ink)=>`<text x="${a}" y="${b}" fill="${c}" stroke="none" text-anchor="middle" font-size="16" font-weight="600">${s}</text>`;
+ const L=(d,c=ink,w=2,style='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${style}/>`;
+ const dash=d=>L(d,'#708f88',1.6,'stroke-dasharray="5 5"');
+ const B=(a,b,w,h,c,r=4)=>`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+ const O=(a,b,r,c)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`;
+ const V=(a,b,c,d,col=ink)=>L(`M${a} ${b}L${c} ${d}`,col,2.7)+`<path fill="${col}" stroke="none" transform="translate(${c} ${d}) rotate(${Math.atan2(d-b,c-a)*180/Math.PI})" d="M0 0L-11 -5V5Z"/>`;
+ const floor=L('M15 112H295')+L('M25 119H285','#8aa9a0',1.4);
+ const spring=L('M38 84h12l6-15 12 30 12-30 12 30 12-30 12 30 12-30 6 15h13',sea,2.6);
+ const wheel=O(112,73,39,mint)+O(112,73,32,'#f7fcf9')+O(112,73,5,ink);
+ const flow=(left,right)=>floor+B(118,60,74,51,mint)+T(155,91,`${x} kg`)+V(192,84,284,84,sea)+T(245,66,right)+ (left?V(118,84,26,84,warm)+T(66,66,left):'');
+ const graph=(a,b)=>L('M48 15V116H287')+T(66,14,a)+T(268,141,b);
+ let s='',alt=q.title;
+ switch(q.kind+q.index){
+ case 'kinematics0':{
+ const Y=116-84*x/y;
+ s=graph('v (m/s)','t (s)')+dash('M48 32H246V116')+L(`M48 ${Y}L246 32`,sea,3.2)+T(25,Y+5,x)+T(25,37,y)+T(242,138,z)+T(46,138,'0');break;
+ }
+ case 'kinematics1':s=floor+O(140,101,10,sun)+O(140,22,9,mint)+dash('M140 32V90')+V(116,105,116,42,sea)+T(65,67,x+' m/s')+V(206,42,206,91,warm)+T(236,69,'g')+T(207,24,'top');break;
+ case 'kinematics2':s=B(22,48,76,78,'#bed9d0',2)+L('M12 126H298')+O(89,37,10,sun)+V(105,37,173,37,sea)+T(141,22,hero?'vₓ':y+' m/s')+T(60,92,hero?'h':x+' m')+L('M99 37Q185 37 253 116',sea,2.4,'stroke-dasharray="5 5"')+O(253,116,9,sun)+L('M112 136H250')+T(186,133,'?');break;
+ case 'forces0':s=flow(hero?'F₁':y+' N',hero?'F₂':z+' N');break;
+ case 'forces1':s=flow('',y+' N')+T(155,140,'μₛ = '+z);break;
+ case 'forces2':s=O(149,75,54,'none')+O(149,75,3,ink)+L('M149 75H203',sea)+T(162,97,y+' m')+B(192,60,22,34,sun)+V(203,60,203,9,sea)+T(255,33,z+' m/s');break;
+ case 'energy0':s=flow(z+' N',y+' N')+T(155,140,'d = '+t+' m');break;
+ case 'energy1':case 'oscillations0':s=floor+B(24,30,14,82,'#bed9d0',1)+spring+B(147,58,70,53,sun)+T(182,90,x+' kg')+T(103,39,hero?'k':'k = '+y+' N/m')+dash('M260 34V117')+L('M182 126H260M182 121v10M260 121v10')+T(221,145,hero?'x':z+' m');break;
+ case 'energy2':s=B(58,82,93,46,sun)+T(105,110,x+' kg')+V(105,81,105,22,sea)+dash('M39 16H256M39 129H256')+L('M214 16V128M207 16h14M207 128h14')+T(250,77,y+' m');break;
+ case 'torque0':s=wheel+V(112,34,266,34,sea)+T(218,25,z+' N')+L('M112 73V34')+T(211,86,'R = '+y+' m');break;
+ case 'torque1':s=wheel+L('M112 73l28 -28M55 81A58 58 0 0 1 145 25',sea,3)+V(138,21,148,27,sea)+T(230,62,x+' rad/s')+T(230,90,'α = '+y+' rad/s²');break;
+ case 'torque2':{
+ const center=hero?122:50+210*z/(x+z);
+ s=B(23,44,264,10,'#90cbbb',2)+`<path d="M${center} 54l-14 22h28Z" fill="#7eaaa2"/>`+L(`M50 54V90M260 54V90M${center} 19V43`)+B(13,90,74,38,sun)+B(223,90,74,38,mint)+T(50,114,hero?'m₁':x+' kg')+T(260,114,hero?'m₂':z+' kg')+T((50+center)/2,32,hero?'r₁':y+' m')+T((260+center)/2,32,hero?'r₂':'?');break;
+ }
+ case 'rotation0':s=wheel+floor+V(112,73,235,73,sea)+T(217,60,hero?'v':z+' m/s')+L('M112 73L84 101')+T(49,87,hero?'R':y+' m')+L('M67 49Q89 5 140 28',warm,2.6)+V(135,26,146,31,warm);break;
+ case 'rotation1':s=O(74,60,31,mint)+B(14,54,120,12,mint)+O(74,60,15,sun)+V(146,60,180,60)+O(242,60,31,mint)+B(227,36,30,48,mint)+O(242,60,15,sun)+T(74,123,x+' kg·m²')+T(242,123,y+' kg·m²');break;
+ case 'rotation2':s=dash('M109 5V145')+[40,108].map((h,j)=>`<ellipse cx="109" cy="${h}" rx="70" ry="21" fill="${j?mint:sun}"/>`+T(109,h+5,(j?x:y)+' kg·m²')).join('')+T(235,46,'at rest')+T(235,113,z+' rad/s');break;
+ case 'oscillations1':s=L('M60 15H250M145 15L174 120',ink,2.6)+dash('M145 15V132M110 118Q147 132 184 118')+O(145,15,5,sea)+O(174,120,15,sun)+T(215,68,hero?'L':x+' m');break;
+ case 'oscillations2':s=L('M50 20V125M50 74H286')+dash('M50 32H258V74M50 116H154V74')+L('M'+Array.from({length:81},(_,j)=>(50+j*2.6)+','+(74-42*Math.cos(j*Math.PI/40)).toFixed(2)).join('L'),sea,3)+T(72,14,'x (cm)')+T(25,37,x)+T(25,121,'−'+x)+T(240,102,y+' s')+T(29,78,'0');break;
+ case 'fluids0':s=B(29,32,252,96,'#d8f0eb',0)+L('M29 32H281',sea,3)+B(90,119,130,12,sun)+L('M65 32V120M59 32h12M59 120h12')+T(106,81,x+' m')+T(191,104,y+' m²')+T(154,22,'surface');break;
+ case 'fluids1':s=B(25,65,260,66,'#d6efe9',1)+B(103,31,104,69,sun)+L('M25 65H285',sea,3)+T(155,54,'block')+T(156,122,'water');break;
+ case 'fluids2':s='<path fill="#bceadf" d="M14 28H121L189 54H296V95H189L121 121H14Z"/>'+V(33,74,95,74,sea)+V(199,74,280,74,warm)+T(69,54,hero?'A₁':x+' cm²')+T(242,39,hero?'A₂':y+' cm²')+T(65,104,hero?'v₁':z+' m/s')+T(246,118,hero?'v₂':'v = ?');break;
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 150" role="img" aria-label="${alt}" font-family="Arial,sans-serif"><title>${alt}</title><g fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
+}
 function diagram(q){
+ if(q.data)return '<div class="diagram">'+scienceArt(q)+'</div>';
  let content,desc;
  if(q.kind==='graph'){
   const top=30,base=117,px=x=>39+x*204;
@@ -72,9 +118,9 @@ function card(q,i,print=false){
 function stamp(){return (seeds.every(s=>s===seeds[0])?[seeds[0]]:seeds).map(s=>String(s).padStart(3,'0')).join('-')}
 function printDirections(){
  if(key)return 'Check units and accept equivalent reasoning.';
- if(formats===modes.wr)return 'Show your reasoning for each part. Include units in your answers.';
+ if(formats===modes.wr)return 'Show your reasoning. Include units. Round to two decimal places if needed.';
  if(formats===modes.mc)return 'Choose one answer for each part.';
- return 'Choose one answer per multiple-choice part. Show reasoning and units for written responses.';
+ return 'Select one option per multiple-choice part. Show work and units for written parts. Round to 0.01 as needed.';
 }
 function paintPaper(){
  let blocks=rows.map((q,i)=>card(q,i,true));
@@ -147,7 +193,7 @@ $('topic').onchange=()=>{
 $('format').onchange=()=>{let s=$('format').value;if(s==='custom'){editParts();return}formats=modes[s];render()};
 $('margin').onchange=()=>{render();announce('Print scoring margins '+($('margin').checked?'on':'off'))};
 $('space').onchange=()=>{render();announce('Space for work '+($('space').checked?'on':'off'))};
-$('reset').onclick=()=>{if(topic!=='mix'){location.assign('/parallel-physics/');return}formats=modes.mix;seeds=[1,1,1];key=false;$('margin').checked=$('space').checked=true;render();announce('Default worksheet restored')};
+$('reset').onclick=()=>{formats=modes.mix;seeds=[1,1,1];key=false;$('margin').checked=$('space').checked=true;render();announce('Default worksheet restored')};
 $('print').onclick=()=>{paintPaper();window.print()};
 window.addEventListener('beforeprint',paintPaper);
 const modal=$('modal');
@@ -188,4 +234,3 @@ $('layout').onclick=()=>{
  modal.addEventListener('close',()=>watch.disconnect(),{once:true});
  $('fromPreview').onclick=()=>{modal.close();$('print').click()};
 };
-

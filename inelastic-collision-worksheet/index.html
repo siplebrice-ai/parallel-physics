@@ -12,21 +12,21 @@
 <meta property="og:url" content="https://siplebrice-ai.github.io/parallel-physics/inelastic-collision-worksheet/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="/parallel-physics/mark.svg">
-<link rel="stylesheet" href="/parallel-physics/style.css">
-<script defer src="/parallel-physics/physics.js"></script>
-<script defer src="/parallel-physics/app.js?v=2"></script>
+<link rel="stylesheet" href="/parallel-physics/style.css?v=course1">
+<script defer src="/parallel-physics/physics.js?v=course1"></script>
+<script defer src="/parallel-physics/app.js?v=course1"></script>
 </head>
 <body data-start="collision">
 <div id="screen">
 <a class="skip" href="#sheet">Skip to questions</a>
 <header class="nav">
  <div class="wrap"><a href="/parallel-physics/" class="brand"><img src="/parallel-physics/mark.svg" alt="" width="37" height="37">Parallel Physics</a>
- <nav aria-label="Main"><a href="#sheet" class="current">Worksheet generator</a><button id="how">How it works</button><a class="buy" href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Sample PDF</a></nav></div>
+ <nav aria-label="Main"><a href="#sheet" class="current">Generator</a><button id="how">How it works</button><a class="buy" href="#units">All 8 units</a></nav></div>
 </header>
 <main>
  <div class="hero">
   <div class="wrap">
-   <div class="copy"><div class="tag"><span></span>Free worksheet generator</div>
+   <div class="copy"><div class="tag"><span></span>AP Physics 1 · Unit 4 <span class="unitSep"></span> Free worksheet</div>
    <h1 id="heading">Inelastic collisions</h1>
    <p id="deck">Practice momentum conservation and kinetic energy loss with three different cart collisions.</p></div>
    <div class="illustration"><img src="/parallel-physics/carts.svg" alt="A teal two-kilogram cart and an orange three-kilogram cart moving toward each other on a track." width="540" height="224"></div>
@@ -37,7 +37,7 @@
   <div class="panel">
    <div class="spaced"><h2><i data-i="sliders"></i>Customize</h2><button id="reset" class="link">Reset</button></div>
    <div class="formArea">
-    <div class="selectBlock"><label for="topic">Topic</label><div class="selectWrap"><select id="topic"><option value="mix">Momentum &amp; impulse</option><option value="impulse">Force &amp; impulse graphs</option><option value="collision">Inelastic collisions</option><option value="recoil">Recoil &amp; separation</option></select><i data-i="down"></i></div></div>
+    <div class="selectBlock"><label for="topic">Topic</label><div class="selectWrap"><select id="topic"><optgroup label="AP Physics 1"><option value="kinematics">1 · Kinematics</option><option value="forces">2 · Forces &amp; motion</option><option value="energy">3 · Work &amp; energy</option><option value="mix">4 · Momentum</option><option value="torque">5 · Torque &amp; rotation</option><option value="rotation">6 · Rotational energy</option><option value="oscillations">7 · Oscillations</option><option value="fluids">8 · Fluids</option></optgroup><optgroup label="More momentum practice"><option value="impulse">Force &amp; impulse graphs</option><option value="collision" selected>Inelastic collisions</option><option value="recoil">Recoil &amp; separation</option></optgroup></select><i data-i="down"></i></div></div>
     <div class="selectBlock"><label for="format">Question format</label><div class="selectWrap"><select id="format"><option value="mix">Mixed response</option><option value="mc">Multiple choice</option><option value="wr">Written response</option><option value="custom">Customize each part…</option></select><i data-i="down"></i></div></div>
     <button class="editParts link" id="parts"><i data-i="edit"></i>Edit individual parts</button>
     <div class="printTools">
@@ -61,7 +61,7 @@
     <button id="print" class="inkBtn"><i data-i="print"></i><span id="printLabel">Print</span></button>
    </div>
   </div>
-  <div id="questions" role="tabpanel" aria-labelledby="student" tabindex="0"><p class="loading">Loading worksheet…</p></div>
+  <div id="questions" role="tabpanel" aria-labelledby="student" tabindex="0"><div class="loading"><p>Carts that stick together · A head-on collision · Catching up</p><noscript>Enable JavaScript to generate questions, or <a href="/parallel-physics/momentum-sample.pdf">open a two-form momentum quiz</a>.</noscript></div></div>
   <div class="endBar"><span id="setId"></span><button class="link" id="switchview">View answer key</button></div>
  </section>
  </div>
@@ -71,13 +71,15 @@
   <div class="moreLinks"><a class="primary" href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Two-form quiz PDF</a><span>One page to print and cut</span></div>
  </section>
  <section class="wrap discover" aria-label="Free topic worksheets">
-  <h2>Free physics worksheets</h2><div class="related"><a href="/parallel-physics/impulse-worksheet/">Impulse and force graphs</a><a href="/parallel-physics/inelastic-collision-worksheet/">Inelastic collisions</a><a href="/parallel-physics/recoil-worksheet/">Momentum and recoil</a><a href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Two-form sample PDF</a><a class="mobileDemo" href="https://payhip.com/b/bUFxt" target="_blank" rel="noopener">Free offline demo</a></div>
+  <h2 id="units">AP Physics 1 worksheets</h2>
+  <nav class="unitLinks" aria-label="Browse all eight units"><a href="/parallel-physics/kinematics-worksheet/"><b>1</b>Kinematics</a><a href="/parallel-physics/forces-and-dynamics-worksheet/"><b>2</b>Forces &amp; dynamics</a><a href="/parallel-physics/work-energy-power-worksheet/"><b>3</b>Work, energy &amp; power</a><a href="/parallel-physics/"><b>4</b>Linear momentum</a><a href="/parallel-physics/torque-rotational-dynamics-worksheet/"><b>5</b>Torque &amp; rotation</a><a href="/parallel-physics/rotational-energy-momentum-worksheet/"><b>6</b>Rotational energy &amp; momentum</a><a href="/parallel-physics/simple-harmonic-motion-worksheet/"><b>7</b>Oscillations</a><a href="/parallel-physics/fluids-worksheet/"><b>8</b>Fluids</a></nav>
+  <h3>More momentum practice</h3><div class="related"><a href="/parallel-physics/impulse-worksheet/">Force &amp; impulse graphs</a><a href="/parallel-physics/inelastic-collision-worksheet/">Inelastic collisions</a><a href="/parallel-physics/recoil-worksheet/">Recoil &amp; separation</a><a href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Two-form quiz PDF</a><a class="mobileDemo" href="https://payhip.com/b/bUFxt" target="_blank" rel="noopener">Free offline demo</a></div>
   <details><summary>How do I solve a perfectly inelastic collision?</summary><p>If external impulse is negligible, the two carts keep their combined momentum when they stick. Divide the total signed initial momentum by their combined mass to get the shared velocity. Subtract the final kinetic energy from the initial kinetic energy to find the loss.</p></details>
-  <details><summary>Can I make different versions for a retake?</summary><p>Use New questions and save the worksheet and its key before generating another set. For other units, the <a href="https://payhip.com/b/vz1Ay" target="_blank" rel="noopener">paid Parallel Physics builder on Payhip</a> supports up to eight forms with matching keys.</p></details>
+  <details><summary>Can I make different versions for a retake?</summary><p>Use New questions and save the worksheet and its key before generating another set. For up to eight parallel versions, the <a href="https://payhip.com/b/vz1Ay" target="_blank" rel="noopener">paid Parallel Physics builder on Payhip</a> creates matching forms and keys.</p></details>
   <details><summary>How do I print a quiz without the answers?</summary><p>Choose Worksheet, then Print. Use landscape orientation and turn off browser headers and footers. Use Save as PDF for a digital copy. The Answer key tab prints separately. Share the student PDF with your class, since a link to the generator also gives access to the key.</p></details>
  </section>
 </main>
-<footer><div class="wrap"><strong>Parallel Physics</strong><p>Developed with generative AI assistance. Check each set before classroom use.</p><a href="https://payhip.com/ParallelPhysics/contact" target="_blank" rel="noopener">Contact</a></div></footer>
+<footer><div class="wrap"><strong>Parallel Physics</strong><p>Independent practice materials. No College Board affiliation. Developed with AI assistance.</p><a href="https://payhip.com/ParallelPhysics/contact" target="_blank" rel="noopener">Contact</a></div></footer>
 <dialog id="modal" aria-labelledby="modalH"><div class="spaced"><h2 id="modalH"></h2><button class="iconBtn" id="dismiss" aria-label="Close"><i data-i="close"></i></button></div><div id="modalContent"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>

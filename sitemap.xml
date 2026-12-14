@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://siplebrice-ai.github.io/parallel-physics/</loc></url><url><loc>https://siplebrice-ai.github.io/parallel-physics/impulse-worksheet/</loc></url><url><loc>https://siplebrice-ai.github.io/parallel-physics/inelastic-collision-worksheet/</loc></url><url><loc>https://siplebrice-ai.github.io/parallel-physics/recoil-worksheet/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/impulse-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/inelastic-collision-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/recoil-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/kinematics-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/forces-and-dynamics-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/work-energy-power-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/torque-rotational-dynamics-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/rotational-energy-momentum-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/simple-harmonic-motion-worksheet/</loc></url>
+  <url><loc>https://siplebrice-ai.github.io/parallel-physics/fluids-worksheet/</loc></url>
+</urlset>
