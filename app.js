@@ -39,21 +39,21 @@ function scienceArt(q,hero=false){
  const floor=L('M15 112H295')+L('M25 119H285','#8aa9a0',1.4);
  const spring=L('M38 84h12l6-15 12 30 12-30 12 30 12-30 12 30 12-30 6 15h13',sea,2.6);
  const wheel=O(112,73,39,mint)+O(112,73,32,'#f7fcf9')+O(112,73,5,ink);
- const flow=(left,right)=>floor+B(118,60,74,51,mint)+T(155,91,`${x} kg`)+V(192,84,284,84,sea)+T(245,66,right)+ (left?V(118,84,26,84,warm)+T(66,66,left):'');
- const graph=(a,b)=>L('M48 15V116H287')+T(66,14,a)+T(268,141,b);
+ const flow=(left,right)=>floor+B(118,60,74,51,mint)+T(155,91,hero?'m':`${x} kg`)+V(192,84,284,84,sea)+T(245,66,right)+ (left?V(118,84,118-Math.max(14,92*(q.kind==='energy'?z/y:y/z)),84,warm)+T(66,66,left):'');
+ const graph=(a,b)=>L('M48 15V116H287')+T(66,14,a)+T(277,138,b);
  let s='',alt=q.title;
  switch(q.kind+q.index){
  case 'kinematics0':{
  const Y=116-84*x/y;
- s=graph('v (m/s)','t (s)')+dash('M48 32H246V116')+L(`M48 ${Y}L246 32`,sea,3.2)+T(25,Y+5,x)+T(25,37,y)+T(242,138,z)+T(46,138,'0');break;
+ s=graph('v (m/s)','t (s)')+dash('M48 32H246V116')+L(`M48 ${Y}L246 32`,sea,3.2)+T(25,Y+5,x)+T(25,37,y)+T(240,137,z)+T(46,138,'0');break;
  }
  case 'kinematics1':s=floor+O(140,101,10,sun)+O(140,22,9,mint)+dash('M140 32V90')+V(116,105,116,42,sea)+T(65,67,x+' m/s')+V(206,42,206,91,warm)+T(236,69,'g')+T(207,24,'top');break;
- case 'kinematics2':s=B(22,48,76,78,'#bed9d0',2)+L('M12 126H298')+O(89,37,10,sun)+V(105,37,173,37,sea)+T(141,22,hero?'vₓ':y+' m/s')+T(60,92,hero?'h':x+' m')+L('M99 37Q185 37 253 116',sea,2.4,'stroke-dasharray="5 5"')+O(253,116,9,sun)+L('M112 136H250')+T(186,133,'?');break;
+ case 'kinematics2':s=B(22,48,76,78,'#bed9d0',2)+L('M12 126H298')+O(89,37,10,sun)+V(105,37,173,37,sea)+T(141,22,hero?'vₓ':y+' m/s')+T(60,92,hero?'h':x+' m')+L('M99 37Q185 37 253 116',sea,2.4,'stroke-dasharray="5 5"')+O(253,116,9,sun)+L('M99 139H151M206 139H253M99 134v10M253 134v10')+T(179,145,'Δx');break;
  case 'forces0':s=flow(hero?'F₁':y+' N',hero?'F₂':z+' N');break;
  case 'forces1':s=flow('',y+' N')+T(155,140,'μₛ = '+z);break;
  case 'forces2':s=O(149,75,54,'none')+O(149,75,3,ink)+L('M149 75H203',sea)+T(162,97,y+' m')+B(192,60,22,34,sun)+V(203,60,203,9,sea)+T(255,33,z+' m/s');break;
  case 'energy0':s=flow(z+' N',y+' N')+T(155,140,'d = '+t+' m');break;
- case 'energy1':case 'oscillations0':s=floor+B(24,30,14,82,'#bed9d0',1)+spring+B(147,58,70,53,sun)+T(182,90,x+' kg')+T(103,39,hero?'k':'k = '+y+' N/m')+dash('M260 34V117')+L('M182 126H260M182 121v10M260 121v10')+T(221,145,hero?'x':z+' m');break;
+ case 'energy1':case 'oscillations0':s=floor+B(24,30,14,82,'#bed9d0',1)+spring+B(147,58,70,53,sun)+T(182,90,hero?'m':x+' kg')+T(103,39,hero?'k':'k = '+y+' N/m')+dash('M260 34V117')+L('M182 126H260M182 121v10M260 121v10')+T(221,145,hero?'x':z+' m');break;
  case 'energy2':s=B(58,82,93,46,sun)+T(105,110,x+' kg')+V(105,81,105,22,sea)+dash('M39 16H256M39 129H256')+L('M214 16V128M207 16h14M207 128h14')+T(250,77,y+' m');break;
  case 'torque0':s=wheel+V(112,34,266,34,sea)+T(218,25,z+' N')+L('M112 73V34')+T(211,86,'R = '+y+' m');break;
  case 'torque1':s=wheel+L('M112 73l28 -28M55 81A58 58 0 0 1 145 25',sea,3)+V(138,21,148,27,sea)+T(230,62,x+' rad/s')+T(230,90,'α = '+y+' rad/s²');break;
@@ -65,9 +65,13 @@ function scienceArt(q,hero=false){
  case 'rotation1':s=O(74,60,31,mint)+B(14,54,120,12,mint)+O(74,60,15,sun)+V(146,60,180,60)+O(242,60,31,mint)+B(227,36,30,48,mint)+O(242,60,15,sun)+T(74,123,x+' kg·m²')+T(242,123,y+' kg·m²');break;
  case 'rotation2':s=dash('M109 5V145')+[40,108].map((h,j)=>`<ellipse cx="109" cy="${h}" rx="70" ry="21" fill="${j?mint:sun}"/>`+T(109,h+5,(j?x:y)+' kg·m²')).join('')+T(235,46,'at rest')+T(235,113,z+' rad/s');break;
  case 'oscillations1':s=L('M60 15H250M145 15L174 120',ink,2.6)+dash('M145 15V132M110 118Q147 132 184 118')+O(145,15,5,sea)+O(174,120,15,sun)+T(215,68,hero?'L':x+' m');break;
- case 'oscillations2':s=L('M50 20V125M50 74H286')+dash('M50 32H258V74M50 116H154V74')+L('M'+Array.from({length:81},(_,j)=>(50+j*2.6)+','+(74-42*Math.cos(j*Math.PI/40)).toFixed(2)).join('L'),sea,3)+T(72,14,'x (cm)')+T(25,37,x)+T(25,121,'−'+x)+T(240,102,y+' s')+T(29,78,'0');break;
+ case 'oscillations2':s=L('M50 20V125M50 74H286')+dash('M50 32H258V74M50 116H154V74')+L('M'+Array.from({length:81},(_,j)=>(50+j*2.6)+','+(74-42*Math.cos(j*Math.PI/40)).toFixed(2)).join('L'),sea,3)+T(72,14,'x (cm)')+T(25,37,x)+T(25,121,'−'+x)+T(261,101,y+' s')+T(29,78,'0');break;
  case 'fluids0':s=B(29,32,252,96,'#d8f0eb',0)+L('M29 32H281',sea,3)+B(90,119,130,12,sun)+L('M65 32V120M59 32h12M59 120h12')+T(106,81,x+' m')+T(191,104,y+' m²')+T(154,22,'surface');break;
- case 'fluids1':s=B(25,65,260,66,'#d6efe9',1)+B(103,31,104,69,sun)+L('M25 65H285',sea,3)+T(155,54,'block')+T(156,122,'water');break;
+ case 'fluids1':{
+ const water=100-80*x/1000;
+ s=B(25,water,260,138-water,'#d6efe9',1)+B(103,20,104,80,sun)+B(103,water,104,100-water,'#d9b580',0)+L('M25 '+water+'H285',sea,2.5)+T(62,24,'block')+L('M87 20h16')+T(156,125,'water');
+ break;
+ }
  case 'fluids2':s='<path fill="#bceadf" d="M14 28H121L189 54H296V95H189L121 121H14Z"/>'+V(33,74,95,74,sea)+V(199,74,280,74,warm)+T(69,54,hero?'A₁':x+' cm²')+T(242,39,hero?'A₂':y+' cm²')+T(65,104,hero?'v₁':z+' m/s')+T(246,118,hero?'v₂':'v = ?');break;
  }
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 150" role="img" aria-label="${alt}" font-family="Arial,sans-serif"><title>${alt}</title><g fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
