@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f8f5">
+<title>Free Impulse and Force–Time Graph Worksheet | Parallel Physics</title>
+<meta name="description" content="Read force–time graphs, calculate impulse, and use the change in momentum to find final velocity.">
+<link rel="canonical" href="https://siplebrice-ai.github.io/parallel-physics/impulse-worksheet/">
+<meta property="og:title" content="Free Impulse and Force–Time Graph Worksheet | Parallel Physics">
+<meta property="og:description" content="Read force–time graphs, calculate impulse, and use the change in momentum to find final velocity.">
+<meta property="og:url" content="https://siplebrice-ai.github.io/parallel-physics/impulse-worksheet/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/parallel-physics/mark.svg">
+<link rel="stylesheet" href="/parallel-physics/style.css">
+<script defer src="/parallel-physics/physics.js"></script>
+<script defer src="/parallel-physics/app.js"></script>
+</head>
+<body data-start="impulse">
+<div id="screen">
+<a class="skip" href="#sheet">Skip to questions</a>
+<header class="nav">
+ <div class="wrap"><a href="/parallel-physics/" class="brand"><img src="/parallel-physics/mark.svg" alt="" width="37" height="37">Parallel Physics</a>
+ <nav aria-label="Main"><a href="#sheet" class="current">Worksheet generator</a><button id="how">How it works</button><a class="buy" href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Sample PDF</a></nav></div>
+</header>
+<main>
+ <div class="hero">
+  <div class="wrap">
+   <div class="copy"><div class="tag"><span></span>Free worksheet generator</div>
+   <h1 id="heading">Force &amp; impulse</h1>
+   <p id="deck">Read force–time graphs, calculate impulse, and use the change in momentum to find final velocity.</p></div>
+   <div class="illustration"><img src="/parallel-physics/carts.svg" alt="A teal two-kilogram cart and an orange three-kilogram cart moving toward each other on a track." width="540" height="224"></div>
+  </div>
+ </div>
+ <div class="wrap workspace">
+ <aside class="settings">
+  <div class="panel">
+   <div class="spaced"><h2><i data-i="sliders"></i>Customize</h2><button id="reset" class="link">Reset</button></div>
+   <div class="formArea">
+    <div class="selectBlock"><label for="topic">Topic</label><div class="selectWrap"><select id="topic"><option value="mix">Momentum &amp; impulse</option><option value="impulse">Force &amp; impulse graphs</option><option value="collision">Inelastic collisions</option><option value="recoil">Recoil &amp; separation</option></select><i data-i="down"></i></div></div>
+    <div class="selectBlock"><label for="format">Question format</label><div class="selectWrap"><select id="format"><option value="mix">Mixed response</option><option value="mc">Multiple choice</option><option value="wr">Written response</option><option value="custom">Customize each part…</option></select><i data-i="down"></i></div></div>
+    <button class="editParts link" id="parts"><i data-i="edit"></i>Edit individual parts</button>
+    <div class="printTools">
+     <div class="spaced toggleRow"><label for="margin">Scoring margins</label><input id="margin" type="checkbox" role="switch" checked></div>
+     <div class="spaced toggleRow"><label for="space">Space for work</label><input id="space" type="checkbox" role="switch" checked></div>
+    </div>
+    <button id="generate" class="primary wide"><i data-i="shuffle"></i>New questions</button>
+   </div>
+   <button class="link viewLayout" id="layout">Preview print layout</button>
+  </div>
+  <div class="offline"><i data-i="download"></i><div><a href="https://payhip.com/b/bUFxt" target="_blank" rel="noopener">Get the free offline demo</a><p>Make up to three versions with matching keys in desktop Chrome.</p></div></div>
+ </aside>
+ <section class="sheet" id="sheet" aria-label="Worksheet and answer key">
+  <div class="toolbar">
+   <div role="tablist" aria-label="Preview">
+    <button role="tab" id="student" aria-selected="true" aria-controls="questions"><i data-i="paper"></i>Worksheet</button>
+    <button role="tab" id="key" aria-selected="false" tabindex="-1" aria-controls="questions"><i data-i="key"></i>Answer key</button>
+   </div>
+   <div class="tools">
+    <button id="link" class="iconBtn" title="Copy worksheet link" aria-label="Copy worksheet link"><i data-i="link"></i></button>
+    <button id="print" class="inkBtn"><i data-i="print"></i><span id="printLabel">Print</span></button>
+   </div>
+  </div>
+  <div id="questions" role="tabpanel" aria-labelledby="student" tabindex="0"><p class="loading">Loading worksheet…</p></div>
+  <div class="endBar"><span id="setId"></span><button class="link" id="switchview">View answer key</button></div>
+ </section>
+ </div>
+ <section class="wrap bottom" aria-labelledby="more">
+  <div><div class="tag"><span></span>Class discussion</div><h2 id="more">Is 12 m/s the final velocity?</h2>
+  <p>In the first graph of Set 001, the area is 24 N·s. For a 2 kg cart, that gives a change of 12 m/s. Ask students to explain why a cart already moving at 3 m/s ends at 15 m/s.</p></div>
+  <div class="moreLinks"><a class="primary" href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Two-form quiz PDF</a><span>One page to print and cut</span></div>
+ </section>
+ <section class="wrap discover" aria-label="Free topic worksheets">
+  <h2>Free physics worksheets</h2><div class="related"><a href="/parallel-physics/impulse-worksheet/">Impulse and force graphs</a><a href="/parallel-physics/inelastic-collision-worksheet/">Inelastic collisions</a><a href="/parallel-physics/recoil-worksheet/">Momentum and recoil</a><a href="/parallel-physics/momentum-sample.pdf" target="_blank" rel="noopener">Two-form sample PDF</a><a class="mobileDemo" href="https://payhip.com/b/bUFxt" target="_blank" rel="noopener">Free offline demo</a></div>
+  <details><summary>How do I find impulse from a force graph?</summary><p>Find the signed area under the net force versus time graph. A triangle gives half the base times the height. A rectangular pulse gives the full base times the height. Divide impulse by mass to get the change in velocity, then add the initial velocity.</p></details>
+  <details><summary>Can I make different versions for a retake?</summary><p>Use New questions and save the worksheet and its key before generating another set. For other units, the <a href="https://payhip.com/b/vz1Ay" target="_blank" rel="noopener">paid Parallel Physics builder on Payhip</a> supports up to eight forms with matching keys.</p></details>
+  <details><summary>How do I print a quiz without the answers?</summary><p>Choose Worksheet, then Print. Use landscape orientation and turn off browser headers and footers. Use Save as PDF for a digital copy. The Answer key tab prints separately. Share the student PDF with your class, since a link to the generator also gives access to the key.</p></details>
+ </section>
+</main>
+<footer><div class="wrap"><strong>Parallel Physics</strong><p>Developed with generative AI assistance. Check each set before classroom use.</p><a href="https://payhip.com/ParallelPhysics/contact" target="_blank" rel="noopener">Contact</a></div></footer>
+<dialog id="modal" aria-labelledby="modalH"><div class="spaced"><h2 id="modalH"></h2><button class="iconBtn" id="dismiss" aria-label="Close"><i data-i="close"></i></button></div><div id="modalContent"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="paper"></div>
+</body></html>

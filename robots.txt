@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siplebrice-ai.github.io/parallel-physics/sitemap.xml
