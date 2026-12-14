@@ -70,11 +70,17 @@ function card(q,i,print=false){
  return '<article class="problem"><div class="questionHead"><span class="num">'+(i+1)+'</span><h3>'+q.title+'</h3>'+(print?'':'<button class="reroll iconBtn" data-roll="'+i+'" aria-label="Change numbers for question '+(i+1)+'" title="Change numbers for this question">'+icon('refresh')+'</button>')+'</div><div class="qBody"><div class="stem"><p class="prompt">'+q.stem+'</p>'+diagram(q)+'</div><div class="parts">'+q.parts.map((p,j)=>partBlock(p,2*i+j,print)).join('')+'</div></div></article>';
 }
 function stamp(){return (seeds.every(s=>s===seeds[0])?[seeds[0]]:seeds).map(s=>String(s).padStart(3,'0')).join('-')}
+function printDirections(){
+ if(key)return 'Check units and accept equivalent reasoning.';
+ if(formats===modes.wr)return 'Show your reasoning for each part. Include units in your answers.';
+ if(formats===modes.mc)return 'Choose one answer for each part.';
+ return 'Choose one answer per multiple-choice part. Show reasoning and units for written responses.';
+}
 function paintPaper(){
  let blocks=rows.map((q,i)=>card(q,i,true));
  let note=key?'Worked key':'Name _____________________________________    Date ______________';
  $('paper').className=(key?'withKey ':'')+($('margin').checked?'rails ':'')+($('space').checked?'room':'');
- $('paper').innerHTML='<div class="printTop"><b>'+catalog[topic].heading+'</b><span>'+note+'</span></div><div class="printMeta"><span>Parallel Physics &nbsp; / &nbsp; Set '+stamp()+' &nbsp; / &nbsp; '+formats.replaceAll('1','M').replaceAll('0','W')+'</span><span>'+(key?'Check units and accept equivalent reasoning.':'Show your reasoning and include units. Select one answer per multiple-choice part.')+'</span></div><div class="printCols"><div>'+blocks[0]+blocks[1]+'</div><div>'+blocks[2]+'</div></div>';
+ $('paper').innerHTML='<div class="printTop"><b>'+catalog[topic].heading+'</b><span>'+note+'</span></div><div class="printMeta"><span>Parallel Physics &nbsp; / &nbsp; Set '+stamp()+' &nbsp; / &nbsp; '+formats.replaceAll('1','M').replaceAll('0','W')+'</span><span>'+printDirections()+'</span></div><div class="printCols"><div>'+blocks[0]+blocks[1]+'</div><div>'+blocks[2]+'</div></div>';
 }
 function urlOf(){
  const loc=new URL(catalog[topic].url,location.href);
